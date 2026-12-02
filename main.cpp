@@ -11,36 +11,12 @@
 #include "generators.h"
 #include "reading.h"
 #include "filtering.h"
+#include "ROT.h"
 using namespace std;
-
-
-void demonstracija(){
-
-    cout << "pradzioje: " << studentas::gyvu_ << endl;
-
-    {
-        studentas a("Jonas", "Jonaitis", {8, 9}, 10);
-        studentas b = a;
-        cout << b;
-        studentas c;
-        c = a;
-        cout << c;
-        cout << "bloko viduje: " << studentas::gyvu_ << endl;
-    }
-
-    cout << "po bloko: " << studentas::gyvu_ << endl;
-    
-    studentas t;
-    cout << "ivesk pavarde, varda, nd ir egz rezultata: ";
-    cin >> t;
-    cout << t;
-
-}
 
 
 int main(){
 
-    demonstracija();
     srand(time(0));
     cout << fixed << setprecision(5);
     konteineris visistudentai;
@@ -54,13 +30,14 @@ int main(){
 
     while (pasirinkimas != 6){
 
-        cout << "\n1. vardo, pavardes ivedimas" << endl;
-        cout << "2. rezultatai" << endl;
-        cout << "3. skaitymas is failo" << endl;
-        cout << "4. failu generavimas" << endl;
-        cout << "5. isvalyti sarasa" << endl;
-        cout << "6. isejimas is programos" << endl;
-        cout << "pasirinkimas: ";
+        cout << "\n1. Vardo, pavardes ivedimas" << endl;
+        cout << "2. Rezultatai" << endl;
+        cout << "3. Skaitymas is failo" << endl;
+        cout << "4. Failu generavimas" << endl;
+        cout << "5. Isvalyti sarasa" << endl;
+        cout << "6. Rule of three demonstracija" << endl;
+        cout << "7. Isejimas is programos" << endl;
+        cout << "Pasirinkimas: ";
         cin >> pasirinkimas;
         cin.ignore();
 
@@ -154,7 +131,11 @@ int main(){
             cout << "sarasas isvalytas" << endl;
         }
 
-        else if (pasirinkimas != 6){
+        else if (pasirinkimas == 6){
+            demonstracija();
+        }
+
+        else if (pasirinkimas != 7){
             cout << "" << endl;
             cout << "error! bandyk vel" << endl;
         }
