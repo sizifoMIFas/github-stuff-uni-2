@@ -16,18 +16,19 @@ class studentas{
         double rezmedian_;
 
     public:
+    inline static int gyvu_ = 0;
         studentas(const std::string& vardas, const std::string& pavarde, const std::vector<int>& ndpazymiai, const int egzrezultatas)
-        : vardas_(vardas), pavarde_(pavarde), ndpazymiai_(ndpazymiai), egzrezultatas_(egzrezultatas), rezvidurkis_(vidurkiscalc(ndpazymiai, egzrezultatas)), rezmedian_(mediancalc(ndpazymiai, egzrezultatas)) {}
+        : vardas_(vardas), pavarde_(pavarde), ndpazymiai_(ndpazymiai), egzrezultatas_(egzrezultatas), rezvidurkis_(vidurkiscalc(ndpazymiai, egzrezultatas)), rezmedian_(mediancalc(ndpazymiai, egzrezultatas)) { ++gyvu_; }
 
         const std::string& vardas() const {return vardas_;}
         const std::string& pavarde() const {return pavarde_;}
         double rezvidurkis() const {return rezvidurkis_;}
         double rezmedian() const {return rezmedian_;}
 
-        studentas() : egzrezultatas_(0), rezvidurkis_(0), rezmedian_(0) {}
+        studentas() : egzrezultatas_(0), rezvidurkis_(0), rezmedian_(0) { ++gyvu_; }
 
         studentas(const studentas& copy)
-            : vardas_(copy.vardas_), pavarde_(copy.pavarde_), ndpazymiai_(copy.ndpazymiai_), egzrezultatas_(copy.egzrezultatas_), rezvidurkis_(copy.rezvidurkis_), rezmedian_(copy.rezmedian_) {}
+            : vardas_(copy.vardas_), pavarde_(copy.pavarde_), ndpazymiai_(copy.ndpazymiai_), egzrezultatas_(copy.egzrezultatas_), rezvidurkis_(copy.rezvidurkis_), rezmedian_(copy.rezmedian_) { ++gyvu_; }
 
         studentas& operator=(const studentas& copy){
             if (this != &copy) {
@@ -40,7 +41,7 @@ class studentas{
             }
             return *this;
         }
-        ~studentas() {}
+        ~studentas() { --gyvu_; }
 
 };
 

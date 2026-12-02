@@ -14,8 +14,28 @@
 using namespace std;
 
 
+void demonstracija(){
+
+    cout << "pradzioje: " << studentas::gyvu_ << endl;
+
+    {
+        studentas a("Jonas", "Jonaitis", {8, 9}, 10);
+        studentas b = a;
+        results(b, cout);
+        studentas c;
+        c = a;
+        results(c, cout);
+        cout << "bloko viduje: " << studentas::gyvu_ << endl;
+    }
+
+    cout << "po bloko: " << studentas::gyvu_ << endl;
+
+}
+
+
 int main(){
 
+    demonstracija();
     srand(time(0));
     cout << fixed << setprecision(5);
     konteineris visistudentai;
