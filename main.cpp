@@ -29,6 +29,11 @@ void demonstracija(){
     }
 
     cout << "po bloko: " << studentas::gyvu_ << endl;
+    
+    studentas t;
+    cout << "ivesk pavarde, varda, nd ir egz rezultata: ";
+    cin >> t;
+    cout << t;
 
 }
 

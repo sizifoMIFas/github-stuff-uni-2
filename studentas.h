@@ -6,6 +6,7 @@
 #include "skaiciavimai.h"
 #include <iostream>
 #include <iomanip>
+#include <sstream>
 
 class studentas{
 
@@ -43,7 +44,6 @@ class studentas{
             }
             return *this;
 
-
         }
         ~studentas() { --gyvu_; }
 
@@ -57,6 +57,34 @@ inline std::ostream& operator<<(std::ostream& out, const studentas& s){
         << std::setw(20) << s.rezmedian() << std::endl;
     return out;
 }
+
+
+inline std::istream& operator>>(std::istream& in, studentas& s){
+    std::string eilute;
+    std::getline(in, eilute);
+    if (!in) return in;
+    std::stringstream ss(eilute);
+    std::string pavarde, vardas;
+    ss >> pavarde >> vardas;
+
+    std::vector<int> visiSkaiciai;
+    int skaicius;
+
+    while (ss >> skaicius) {
+        visiSkaiciai.push_back(skaicius);
+    }
+
+    if (visiSkaiciai.empty()) {
+    in.setstate(std::ios::failbit);
+    return in;
+    }
+
+    int egzrezultatas = visiSkaiciai.back();
+    visiSkaiciai.pop_back();
+    s = studentas(vardas, pavarde, visiSkaiciai, egzrezultatas);
+    return in;
+}
+
 
 #ifdef USE_VECTOR
 using konteineris = std::vector<studentas>;
