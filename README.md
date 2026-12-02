@@ -117,3 +117,93 @@ Visi neapdoroti rezultatai yra faile `benchmark_flags.txt`.
 - Tikriausia priezastis: `class` turi paties parasytus kopijavimo konstruktoriu ir destruktoriu, todel kompiliatorius **nesukuria perkelimo (move) operaciju**. `stable_partition` ir `push_back` studentus perkelia, bet `class` atveju juos kopijuoja (nauji `string` ir `vector<int>` objektai). `struct` neturi sioku funkciju, todel gauna perkelima automatiskai. Tai nebuvo atskirai patikrinta (move operaciju nepridejau).
 - **Vykdomojo failo dydis** beveik nesiskiria: `class` versija yra apie 0.4-0.6 KB didesne.
 - **Veliaveles `-O1`, `-O2`, `-O3` beveik nieko nekeicia**: skirtumai tarp ju yra matavimo paklaidos ribose, o `-O3` nera greitesnis nei `-O2`. Visose kombinacijose kontroline suma sutampa, todel laikai palyginami.
+
+---
+
+## v1.2: trijų taisyklė ir įvesties/išvesties operatoriai
+
+Šioje versijoje `studentas` klasė (`studentas.h`) papildyta "trijų taisykle" (angl. *rule of three*) ir perdengtais `>>` bei `<<` operatoriais. Programos rezultatai nepasikeitė (patikrinta `diff`: `rezultatai.txt` su 10 000 studentų prieš ir po pakeitimų identiškas).
+
+### Trijų taisyklė
+
+| Metodas | Kada kviečiamas | Ką daro |
+|---|---|---|
+| Kopijavimo konstruktorius `studentas(const studentas&)` | kuriamas **naujas** objektas iš esamo: `studentas b = a;`, taip pat perduodant studentą į funkciją pagal reikšmę | nukopijuoja visus 6 laukus |
+| Kopijavimo priskyrimo operatorius `operator=` | priskiriama **jau egzistuojančiam** objektui: `c = a;` | perrašo visus 6 laukus; `this != &copy` patikra apsaugo nuo `a = a` |
+| Destruktorius `~studentas()` | objektas sunaikinamas (išeinant iš bloko `}`, `clear()` ir pan.) | sumažina gyvų objektų skaitiklį |
+
+Klasėje yra statinis skaitiklis `studentas::gyvu_` (`inline static int`): visi trys konstruktoriai (įprastas, su duomenimis, kopijavimo) jį padidina, destruktorius sumažina. `operator=` jo nekeičia, nes naujo objekto nesukuria. Taip galima **pamatyti**, kada kiekvienas metodas suveikia.
+
+### Demonstracija (meniu punktas 6)
+
+Funkcija `demonstracija()` yra faile `ROT.cpp`:
+
+```cpp
+studentas a("Jonas", "Jonaitis", {8, 9}, 10);
+studentas b = a;   // kopijavimo konstruktorius
+studentas c;       // numatytasis konstruktorius
+c = a;             // kopijavimo priskyrimo operatorius
+```
+
+Rezultatas:
+
+```
+pradzioje: 0
+Jonaitis            Jonas               9.40000             9.40000
+Jonaitis            Jonas               9.40000             9.40000
+bloko viduje: 3
+po bloko: 0
+```
+
+- `pradzioje: 0`: studentų dar nėra.
+- `bloko viduje: 3`: gyvi `a`, `b` (kopijavimo konstruktorius) ir `c` (numatytasis konstruktorius). `c = a` skaitiklio nepadidino, nes `c` jau egzistavo.
+- `po bloko: 0`: bloko pabaigoje destruktorius sunaikino visus tris.
+- Dvi vienodos eilutės rodo, kad `b` ir `c` yra tikros `a` kopijos.
+
+Po to demonstracija paprašo įvesti vieną studentą eilute (`pavarde vardas nd... egzaminas`) ir išveda jį. Pavyzdys: `petras duhas 6 8 4 9 9` (nd: 6, 8, 4, 9; egzaminas: 9) išvedamas su galutiniu balu pagal vidurkį `0.4 * 6.75 + 0.6 * 9 = 8.1` ir pagal medianą `0.4 * 7 + 0.6 * 9 = 8.2`.
+
+### Perdengti operatoriai
+
+Abu operatoriai yra funkcijos **už klasės ribų** (`studentas.h`) ir dirba su bendrais srautų tipais `std::istream` / `std::ostream`, todel **ta pati funkcija** tinka ir ekranui/klaviatūrai, ir failui.
+
+**`std::ostream& operator<<(std::ostream& out, const studentas& s)`**
+
+Išveda vieną eilutę: pavardė, vardas, galutinis (vid.), galutinis (med.), po 20 simbolių, lygiuota į kairę. Grąžina `out`, todėl galima grandinė `cout << a << b;`.
+
+**`std::istream& operator>>(std::istream& in, studentas& s)`**
+
+Nuskaito vieną studentą:
+
+1. Skaito eilutes tol, kol randa eilutę su skaičiais. Eilutės be skaičių (lentelės antraštė, tuščios eilutės) praleidžiamos, todėl veikia ir su `kursiokai.txt` (be antraštės), ir su `studentai10000.txt` (su antrašte).
+2. Pirmi du žodžiai: pavardė ir vardas. Visi tolesni skaičiai: namų darbų pažymiai (jų gali būti bet kiek).
+3. **Paskutinis skaičius yra egzaminas**; jis atskiriamas, o likę skaičiai tampa `ndpazymiai_`.
+4. Sukuriamas studentas ir priskiriamas `s` (per `operator=`).
+5. Pasibaigus eilutėms srautas tampa "nepavykusiu", todėl ciklas `while (failas >> s)` sustoja pats.
+
+### Kur operatoriai naudojami programoje
+
+| Operatorius | Su kuo | Kur programoje |
+|---|---|---|
+| `>>` | `ifstream` (failas) | `fileread` (`reading.cpp`), meniu punktas 3: `while (failas >> s)` |
+| `>>` | `cin` (klaviatūra, **rankinis** įvedimas) | `demonstracija()`, meniu punktas 6: `cin >> t` |
+| `<<` | `cout` (ekranas) | meniu punktas 1 (naujo studento išvedimas) ir punktas 6 |
+| `<<` | `ofstream` (failas) | meniu punktas 2: `output << s` rašo `rezultatai.txt` |
+
+Duomenų įvestis programoje:
+
+- **rankiniu būdu**: meniu punktas 1 (klausia vardo, pavardės, pažymių po vieną) ir vienos eilutės įvedimas per `cin >> t` (punktas 6);
+- **automatiniu būdu**: meniu punktas 1 su atsakymu `N` sugeneruoja atsitiktinius pažymius, o punktas 4 sugeneruoja failus, kuriuos paskui nuskaito punktas 3;
+- **iš failo**: meniu punktas 3 (`kursiokai.txt`, `studentai10000.txt` ir kt.) per `operator>>`.
+
+Išvestis: **į ekraną** (`cout << s`) ir **į failą** (`output << s`), abu per tą patį `operator<<`.
+
+Pastaba: failus po skirstymo į dvi grupes (`filtering.cpp`) programa rašo savo formatu (vardas, pavardė ir du galutiniai balai per tarpą), todėl ten `operator<<` nenaudojamas.
+
+### Paleidimas
+
+```zsh
+make main_vector
+./main_vector
+```
+
+Meniu: `1` vardo ir pavardės įvedimas, `2` rezultatai, `3` skaitymas iš failo, `4` failų generavimas, `5` išvalyti sąrašą, `6` trijų taisyklės demonstracija, `7` išėjimas.
