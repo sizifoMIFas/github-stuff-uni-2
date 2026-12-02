@@ -28,7 +28,7 @@ int main(){
     int pasirinkimas = 0;
     string paskutinisfailas;
 
-    while (pasirinkimas != 6){
+    while (pasirinkimas != 7){
 
         cout << "\n1. Vardo, pavardes ivedimas" << endl;
         cout << "2. Rezultatai" << endl;

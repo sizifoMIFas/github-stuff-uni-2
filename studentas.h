@@ -60,31 +60,34 @@ inline std::ostream& operator<<(std::ostream& out, const studentas& s){
 
 
 inline std::istream& operator>>(std::istream& in, studentas& s){
+
     std::string eilute;
-    std::getline(in, eilute);
-    if (!in) return in;
-    std::stringstream ss(eilute);
-    std::string pavarde, vardas;
-    ss >> pavarde >> vardas;
 
-    std::vector<int> visiSkaiciai;
-    int skaicius;
+    while (std::getline(in, eilute)){
 
-    while (ss >> skaicius) {
-        visiSkaiciai.push_back(skaicius);
+        std::stringstream ss(eilute);
+        std::string pavarde, vardas;
+        ss >> pavarde >> vardas;
+
+        std::vector<int> visiSkaiciai;
+        int skaicius;
+
+        while (ss >> skaicius) {
+            visiSkaiciai.push_back(skaicius);
+        }
+
+        if (visiSkaiciai.empty()) continue;
+
+        int egzrezultatas = visiSkaiciai.back();
+        visiSkaiciai.pop_back();
+        s = studentas(vardas, pavarde, visiSkaiciai, egzrezultatas);
+        return in;
+
     }
 
-    if (visiSkaiciai.empty()) {
-    in.setstate(std::ios::failbit);
     return in;
-    }
 
-    int egzrezultatas = visiSkaiciai.back();
-    visiSkaiciai.pop_back();
-    s = studentas(vardas, pavarde, visiSkaiciai, egzrezultatas);
-    return in;
 }
-
 
 #ifdef USE_VECTOR
 using konteineris = std::vector<studentas>;
