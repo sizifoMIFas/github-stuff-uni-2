@@ -4,6 +4,8 @@
 #include <list>
 #include <algorithm>
 #include "skaiciavimai.h"
+#include <iostream>
+#include <iomanip>
 
 class studentas{
 
@@ -40,10 +42,21 @@ class studentas{
                 rezmedian_ = copy.rezmedian_;
             }
             return *this;
+
+
         }
         ~studentas() { --gyvu_; }
 
 };
+
+inline std::ostream& operator<<(std::ostream& out, const studentas& s){
+    out << std::left
+        << std::setw(20) << s.pavarde()
+        << std::setw(20) << s.vardas()
+        << std::setw(20) << s.rezvidurkis()
+        << std::setw(20) << s.rezmedian() << std::endl;
+    return out;
+}
 
 #ifdef USE_VECTOR
 using konteineris = std::vector<studentas>;

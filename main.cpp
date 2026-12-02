@@ -21,10 +21,10 @@ void demonstracija(){
     {
         studentas a("Jonas", "Jonaitis", {8, 9}, 10);
         studentas b = a;
-        results(b, cout);
+        cout << b;
         studentas c;
         c = a;
-        results(c, cout);
+        cout << c;
         cout << "bloko viduje: " << studentas::gyvu_ << endl;
     }
 
