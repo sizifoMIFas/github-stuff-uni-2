@@ -17,6 +17,10 @@ using namespace std;
 
 int main(){
 
+    // studentas a0("Adomas", "Ramanauskas", {8, 9, 10}, 9);
+    // a0.~studentas();
+    // cout << a0 << endl;
+
     srand(time(0));
     cout << fixed << setprecision(5);
     konteineris visistudentai;
@@ -65,7 +69,7 @@ int main(){
             }
 
             visistudentai.push_back(studentas(vardas, pavarde, ndpazymiai, egzrezultatas));
-            results(visistudentai.back());
+            cout << visistudentai.back();
             cout << "saugojimo adresas atmintyje: " << &visistudentai.back() << endl;
         }
 
@@ -77,7 +81,7 @@ int main(){
             ofstream output("rezultatai.txt");
             printHeader(output);
             for (const auto& s : visistudentai) {
-                results(s, output);
+                output << s;
             }
             output.close();
             cout << "" << endl;
