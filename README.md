@@ -207,3 +207,99 @@ make main_vector
 ```
 
 Meniu: `1` vardo ir pavardės įvedimas, `2` rezultatai, `3` skaitymas iš failo, `4` failų generavimas, `5` išvalyti sąrašą, `6` trijų taisyklės demonstracija, `7` išėjimas.
+
+---
+
+## v1.5: abstrakti bazinė klasė `zmogus`
+
+Šioje versijoje `studentas` klasė (`studentas.h`) išvesta (angl. *derived*) iš naujos **abstrakčios** bazinės klasės `zmogus` (`zmogus.h`). Vardas ir pavardė perkelti į bazinę klasę, o `studentas` palieka tik savo duomenis. v1.2 veikimo logika (trijų taisyklė, `>>` ir `<<` operatoriai, failų skaitymas, rikiavimas, skirstymas) nepasikeitė.
+
+### Klasių struktūra
+
+| Klasė | Rolė | Ką turi |
+|---|---|---|
+| `zmogus` | abstrakti **bazinė** klasė | `protected` laukai `vardas_`, `pavarde_`; konstruktorius su vardu ir pavarde; numatytasis konstruktorius; getteriai `vardas()`, `pavarde()`; **virtualus destruktorius**; **grynai virtuali** funkcija `spausdinti(std::ostream&)` |
+| `studentas : public zmogus` | **išvestinė** klasė | tik studento duomenys: `ndpazymiai_`, `egzrezultatas_`, `rezvidurkis_`, `rezmedian_`; getteriai `rezvidurkis()`, `rezmedian()`; funkcijos `spausdinti` realizacija (`override`); v1.2 trijų taisyklė |
+
+Pakeitimai, palyginti su v1.2:
+
+- `vardas_` ir `pavarde_` bei jų getteriai perkelti iš `studentas` į `zmogus`. Laukai yra `protected` (ne `private`), kad išvestinė klasė galėtų juos naudoti, bet išorinis kodas jų tiesiogiai nekeistų. Kitas kodas (`rikiavimas.cpp`, `filtering.cpp`, `reading.cpp`, ...) liko nepakeistas, nes `s.vardas()` ir `s.pavarde()` veikia kaip anksčiau.
+- Studento konstruktorius vardą ir pavardę perduoda bazinei klasei: `: zmogus(vardas, pavarde), ...`. Bazinės klasės dalis visada sukuriama pirma.
+- Eilutės formatavimas, kuris anksčiau buvo `operator<<` viduje, dabar yra `studentas::spausdinti()`. `operator<<` tik ją iškviečia (`s.spausdinti(out)`), todėl išvestis į ekraną ir į failą yra ta pati kaip v1.2. Kodas nesidubliuoja.
+- `zmogus` destruktorius yra `virtual`. Jei studentas naikinamas per rodyklę į `zmogus`, iškviečiamas ir `studentas` destruktorius (kitaip būtų sunaikinta tik bazinė dalis).
+
+### Kodėl `zmogus` yra abstrakti
+
+`zmogus` turi grynai virtualią funkciją:
+
+```cpp
+virtual void spausdinti(std::ostream& out) const = 0;
+```
+
+`= 0` reiškia, kad bazinėje klasėje funkcijos kūno nėra ir **kiekviena išvestinė klasė privalo ją realizuoti**. Todėl kompiliatorius neleidžia sukurti `zmogus` objekto: iškvietus `spausdinti()` nebūtų ką vykdyti. `studentas` šią funkciją realizuoja, todėl `studentas` objektus kurti galima.
+
+### Demonstracija: `zmogus` objekto sukurti negalima
+
+Funkcijos `demonstracija()` (`ROT.cpp`, meniu punktas 6) pradžioje yra užkomentuota eilutė:
+
+```cpp
+// zmogus z("Jonas", "Jonaitis");
+```
+
+Ji užkomentuota todėl, kad su ja programa nebesikompiliuotų. Atkomentavus ir paleidus `make -B main_vector`, kompiliatorius išveda klaidą:
+
+```
+ROT.cpp:11:12: error: variable type 'zmogus' is an abstract class
+./zmogus.h:20:22: note: unimplemented pure virtual method 'spausdinti' in 'zmogus'
+```
+
+![Abstrakčios klasės klaida](nuotraukos/abstrakti_klaida.png)
+
+Klaida pasako priežastį: `spausdinti` yra grynai virtuali funkcija, kuri `zmogus` klasėje neturi realizacijos. Pats konstruktorius `zmogus(vardas, pavarde)` egzistuoja ir yra teisingas, taigi objekto sukūrimą blokuoja tik `= 0`.
+
+### Trijų taisyklė su paveldėjimu
+
+Dabar `studentas` susideda iš dviejų sluoksnių (`zmogus` dalis ir `studentas` dalis), todėl kopijavimo metodai privalo nukopijuoti abi:
+
+| Metodas | Kaip tvarkoma bazinė (`zmogus`) dalis |
+|---|---|
+| Kopijavimo konstruktorius `studentas(const studentas&)` | `: zmogus(copy), ...` iškviečia `zmogus` kopijavimo konstruktorių |
+| Kopijavimo priskyrimo operatorius `operator=` | `zmogus::operator=(copy);` priskiria bazinę dalį; `zmogus::` būtinas, kitaip funkcija iškviestų pati save |
+| Destruktorius `~studentas()` | bazinės dalies destruktorių po to automatiškai iškviečia kompiliatorius (jis `virtual`) |
+
+Be `zmogus(copy)` ir `zmogus::operator=(copy)` nukopijuotas studentas turėtų tuščią vardą ir pavardę, nes bazinė dalis būtų sukurta numatytuoju konstruktoriumi.
+
+### Patikra
+
+Programos elgsena nepasikeitė, lyginant su v1.2:
+
+- Su `kursiokai.txt` sugeneruotas `rezultatai.txt` (31 eilutė) yra **identiškas** v1.2 failui (patikrinta `diff`).
+- Meniu punktas 6 (trijų taisyklės demonstracija) rodo tas pačias reikšmes kaip v1.2:
+
+```
+pradzioje: 0
+Jonaitis            Jonas               9.40000             9.40000
+Jonaitis            Jonas               9.40000             9.40000
+bloko viduje: 3
+po bloko: 0
+```
+
+![Demonstracija v1.5](nuotraukos/demonstracija_v15.png)
+
+- Abi `Jonaitis Jonas` eilutės rodo, kad kopijavimo konstruktorius ir `operator=` nukopijavo ir bazinę dalį (vardą ir pavardę). Skaitiklis `gyvu_` rodo 3 bloko viduje ir 0 po bloko, taigi konstruktoriai ir destruktoriai su baziniu sluoksniu veikia teisingai.
+
+### Išvados
+
+- Paveldėjimas leido bendrus asmens duomenis (vardą ir pavardę) atskirti nuo studentui būdingų (pažymių ir galutinių balų). Jei ateityje atsirastų kita asmens klasė, pvz. dėstytojas, ji galėtų paveldėti `zmogus` ir realizuoti savo `spausdinti`.
+- Abstrakti klasė garantuoja dvi taisykles: `zmogus` objekto sukurti negalima, o kiekviena išvestinė klasė privalo mokėti save atspausdinti. Pirmąją patvirtina kompiliatoriaus klaida, antrąją `override` ir grynai virtuali funkcija.
+- Svarbiausia klaida, kurios reikia saugotis: išvestinės klasės kopijavimo metodai privalo patys iškviesti bazinės klasės versijas, kitaip bazinė dalis lieka tuščia.
+- Papildomų laiko ar atminties matavimų šioje versijoje neatlikta. Programos elgsena ir išvestis nepasikeitė.
+
+### Paleidimas
+
+```zsh
+make main_vector
+./main_vector
+```
+
+Meniu: `1` vardo ir pavardės įvedimas, `2` rezultatai, `3` skaitymas iš failo, `4` failų generavimas, `5` išvalyti sąrašą, `6` trijų taisyklės demonstracija, `7` išėjimas.
