@@ -7,12 +7,11 @@
 #include <iostream>
 #include <iomanip>
 #include <sstream>
+#include "zmogus.h"
 
-class studentas{
+class studentas : public zmogus{
 
     private:
-        std::string vardas_;
-        std::string pavarde_;
         std::vector<int> ndpazymiai_;
         int egzrezultatas_;
         double rezvidurkis_;
@@ -21,22 +20,19 @@ class studentas{
     public:
     inline static int gyvu_ = 0;
         studentas(const std::string& vardas, const std::string& pavarde, const std::vector<int>& ndpazymiai, const int egzrezultatas)
-        : vardas_(vardas), pavarde_(pavarde), ndpazymiai_(ndpazymiai), egzrezultatas_(egzrezultatas), rezvidurkis_(vidurkiscalc(ndpazymiai, egzrezultatas)), rezmedian_(mediancalc(ndpazymiai, egzrezultatas)) { ++gyvu_; }
+        : zmogus(vardas, pavarde), ndpazymiai_(ndpazymiai), egzrezultatas_(egzrezultatas), rezvidurkis_(vidurkiscalc(ndpazymiai, egzrezultatas)), rezmedian_(mediancalc(ndpazymiai, egzrezultatas)) { ++gyvu_; }
 
-        const std::string& vardas() const {return vardas_;}
-        const std::string& pavarde() const {return pavarde_;}
         double rezvidurkis() const {return rezvidurkis_;}
         double rezmedian() const {return rezmedian_;}
 
-        studentas() : egzrezultatas_(0), rezvidurkis_(0), rezmedian_(0) { ++gyvu_; }
+        studentas() : zmogus(), egzrezultatas_(0), rezvidurkis_(0), rezmedian_(0) { ++gyvu_; }
 
         studentas(const studentas& copy)
-            : vardas_(copy.vardas_), pavarde_(copy.pavarde_), ndpazymiai_(copy.ndpazymiai_), egzrezultatas_(copy.egzrezultatas_), rezvidurkis_(copy.rezvidurkis_), rezmedian_(copy.rezmedian_) { ++gyvu_; }
+            : zmogus(copy), ndpazymiai_(copy.ndpazymiai_), egzrezultatas_(copy.egzrezultatas_), rezvidurkis_(copy.rezvidurkis_), rezmedian_(copy.rezmedian_) { ++gyvu_; }
 
         studentas& operator=(const studentas& copy){
             if (this != &copy) {
-                vardas_ = copy.vardas_;
-                pavarde_ = copy.pavarde_;
+                zmogus::operator=(copy);
                 ndpazymiai_ = copy.ndpazymiai_;
                 egzrezultatas_ = copy.egzrezultatas_;
                 rezvidurkis_ = copy.rezvidurkis_;
@@ -45,16 +41,21 @@ class studentas{
             return *this;
 
         }
+
         ~studentas() { --gyvu_; }
 
+        void spausdinti(std::ostream& out) const override {
+        out << std::left
+        << std::setw(20) << pavarde()
+        << std::setw(20) << vardas()
+        << std::setw(20) << rezvidurkis()
+        << std::setw(20) << rezmedian() << std::endl;
+        }
+        
 };
 
 inline std::ostream& operator<<(std::ostream& out, const studentas& s){
-    out << std::left
-        << std::setw(20) << s.pavarde()
-        << std::setw(20) << s.vardas()
-        << std::setw(20) << s.rezvidurkis()
-        << std::setw(20) << s.rezmedian() << std::endl;
+    s.spausdinti(out);
     return out;
 }
 

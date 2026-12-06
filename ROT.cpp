@@ -6,6 +6,7 @@ using namespace std;
 
 void demonstracija(){
 
+    cout << "" << endl;
     cout << "pradzioje: " << studentas::gyvu_ << endl;
 
     {
@@ -21,6 +22,7 @@ void demonstracija(){
     cout << "po bloko: " << studentas::gyvu_ << endl;
     
     studentas t;
+    cout << "" << endl;
     cout << "ivesk pavarde, varda, nd ir egz rezultata: ";
     cin >> t;
     cout << t;
