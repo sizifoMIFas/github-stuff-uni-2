@@ -6,6 +6,14 @@ using namespace std;
 
 void demonstracija(){
 
+    // abstrakti klase: zmogaus objekto sukurti negalima.
+    // Atkomentavus eilute, programa nebesikompiliuoja:
+    // zmogus z("Jonas", "Jonaitis");
+    // ```
+    // ROT.cpp:11:12: error: variable type 'zmogus' is an abstract class
+    // ./zmogus.h:20:22: note: unimplemented pure virtual method 'spausdinti' in 'zmogus'
+    // ```
+
     cout << "" << endl;
     cout << "pradzioje: " << studentas::gyvu_ << endl;
 
