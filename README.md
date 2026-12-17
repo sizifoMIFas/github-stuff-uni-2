@@ -1,4 +1,110 @@
-## Testavimas
+# Studentų galutinių balų programa
+
+C++ programa, kuri nuskaito studentų duomenis, apskaičiuoja galutinius balus (`0.4 * namų darbai + 0.6 * egzaminas`, pagal vidurkį ir medianą), suskirsto studentus į dvi grupes ir įrašo jas į failus.
+
+**Turinys:** [Įdiegimas](#įdiegimas) · [Naudojimas](#naudojimas) · [Releasai](#releasai) · [Unit testai](#unit-testai) · [Dokumentacija](#dokumentacija)
+
+## Įdiegimas
+
+Reikia `g++` (C++17) ir `make`. Testams ir dokumentacijai papildomai reikia `doctest` ir `doxygen` (macOS):
+
+```zsh
+xcode-select --install
+brew install doctest doxygen
+```
+
+```zsh
+git clone https://github.com/sizifoMIFas/github-stuff-uni-2.git
+cd github-stuff-uni-2
+make
+```
+
+| Komanda | Ką daro |
+|---|---|
+| `make` | sukompiliuoja `main_list` ir `main_vector` |
+| `make test` | sukompiliuoja ir paleidžia unit testus (`list` ir `vector`) |
+| `make docs` | iš naujo sugeneruoja `doxygen/` katalogą |
+| `make clean` | ištrina vykdomuosius ir `nerdai_*`, `nelaimingi_*` failus |
+
+Jei `doctest` įdiegtas ne per Homebrew: `make test DOCTEST_INC=/kelias/iki/include`.
+
+## Naudojimas
+
+1. Paleiskite `./main_vector` (arba `./main_list`).
+2. Studentus pridėkite ranka (`1`) arba nuskaitykite iš failo (`3`). Testiniams failams sugeneruoti yra punktas `4`.
+3. Pasirinkite `2`: visi studentai įrašomi į `rezultatai.txt`.
+4. Atsakius `Y`, pasirenkamas rikiavimas ir skirstymo strategija; sukuriami `nerdai_*` ir `nelaimingi_*` failai.
+
+| Meniu | Veiksmas |
+|---|---|
+| 1 | vardo, pavardės ir pažymių įvedimas (ranka arba atsitiktinai) |
+| 2 | rezultatai ir skirstymas į dvi grupes |
+| 3 | skaitymas iš failo |
+| 4 | failų generavimas (1 000 – 10 000 000 įrašų, kartu apie 450 MB) |
+| 5 | sąrašo išvalymas |
+| 6 | trijų taisyklės demonstracija |
+| 7 | išėjimas |
+
+| Strategija | Kaip skirsto |
+|---|---|
+| 1 | kopijuoja į du naujus konteinerius |
+| 2 | neišlaikiusius perkelia į naują ir ištrina iš pradinio |
+| 3 | `std::stable_partition` ir vienas `erase` |
+
+Failo eilutės formatas: `Pavardė Vardas nd1 nd2 ... egzaminas`. Duomenų failai (`*.txt`) į repoziciją nekeliami, todėl `kursiokai.txt` ir `studentai*.txt` reikia įsidėti į projekto katalogą.
+
+## Releasai
+
+| Versija | Kas padaryta | Rezultatai ir komentaras |
+|---|---|---|
+| `v.pradinė` | `struct` ir `vector`, vidurkis / mediana, neribotas pažymių skaičius, atsitiktiniai pažymiai, meniu | veikianti pradinė programa, matavimų nėra |
+| `v0.1` | skaitymas iš failo, rikiavimas, lygiuoti stulpeliai | matavimų nėra |
+| `v0.2` | failų generavimas, skirstymas į dvi grupes, kodas išskaidytas į `.h` / `.cpp`, greičio analizė | 10 000 000 įrašų: 8.81 s, daugiausia užtrunka skaitymas (5.62 s) |
+| `v0.3` | `std::vector` ir `std::list` palyginimas | 10 000 000 įrašų rikiavimas: `list` 5.05 s, `vector` 0.36 s |
+| `v1.0` | trys skirstymo strategijos, `Makefile` | 1 000 000 įrašų: greičiausia `vector` + 3 (0.017 s), lėčiausia `vector` + 2 (535 s) |
+| `v1.1` | `struct` pakeistas `class`, `-O1` / `-O2` / `-O3` palyginimas | skirstymas su `class` apie 1.5–1.7 karto lėtesnis, optimizavimo vėliavėlės įtakos beveik neturi |
+| `v1.2` | trijų taisyklė, `>>` ir `<<` operatoriai | rezultatai sutampa su ankstesne versija |
+| `v1.5` | abstrakti bazinė klasė `zmogus`, `studentas` ją paveldi | elgsena nepasikeitė, `zmogus` objekto sukurti negalima |
+| `v2.0` | Doxygen dokumentacija, doctest unit testai, naudojimo ir įdiegimo instrukcijos | 11 testų (34 patikrinimai) praeina su `list` ir `vector` |
+
+---
+
+## v2.0: unit testai ir dokumentacija
+
+### Unit testai
+
+Naudojamas [doctest](https://github.com/doctest/doctest) framework'as. Testai yra `tests/test_studentas.cpp`, paleidžiami `make test`.
+
+| Kas tikrinama | Testų sk. |
+|---|---|
+| galutinio balo skaičiavimas (vidurkis, mediana, be namų darbų) | 3 |
+| abstrakti bazinė klasė ir virtualus destruktorius | 1 |
+| trijų taisyklė (kopijavimas, priskyrimas, destruktorius) | 3 |
+| `>>` ir `<<` operatoriai | 2 |
+| rikiavimas | 1 |
+| trys skirstymo strategijos | 1 |
+
+```
+[doctest] test cases: 11 | 11 passed | 0 failed | 0 skipped
+[doctest] assertions: 34 | 34 passed | 0 failed |
+[doctest] Status: SUCCESS!
+```
+
+### Dokumentacija
+
+HTML dokumentacija sugeneruota su Doxygen ir yra kataloge `doxygen/` (atidarykite `doxygen/index.html`).
+
+```zsh
+open doxygen/index.html
+```
+
+![Klasės studentas dokumentacija](nuotraukos/doxygen.png)
+
+---
+
+## v1.0: konteinerių ir strategijų tyrimas
+
+### Testavimas
 
 - Kompiuteris: MacBook (Apple M4 Max, 36 GB RAM), macOS 27.2
 - Kompiliatorius: `g++ -std=c++17 -O2`
