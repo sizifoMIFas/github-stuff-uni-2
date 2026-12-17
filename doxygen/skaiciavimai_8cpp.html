@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="lt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Studentų galutinių balų programa: skaiciavimai.cpp Failo Nuoroda</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Studentų galutinių balų programa<span id="projectnumber">&#160;v2.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Sugeneruota Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Paieška');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Funkcijos</a>  </div>
+  <div class="headertitle"><div class="title">skaiciavimai.cpp Failo Nuoroda</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &quot;<a class="el" href="skaiciavimai_8h_source.html">skaiciavimai.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funkcijos</h2></td></tr>
+<tr class="memitem:af59905cf438516ed790d3b3b6c146413" id="r_af59905cf438516ed790d3b3b6c146413"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="skaiciavimai_8cpp.html#af59905cf438516ed790d3b3b6c146413">galutinis</a> (double vidurkis_or_median, double egzas)</td></tr>
+<tr class="memdesc:af59905cf438516ed790d3b3b6c146413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Galutinis balas: 0.4 * namų darbai + 0.6 * egzaminas.  <br /></td></tr>
+<tr class="separator:af59905cf438516ed790d3b3b6c146413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba6c7b6ae5b4cb4b7c0182f6d296b4aa" id="r_aba6c7b6ae5b4cb4b7c0182f6d296b4aa"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="skaiciavimai_8cpp.html#aba6c7b6ae5b4cb4b7c0182f6d296b4aa">vidurkiscalc</a> (std::vector&lt; int &gt; ndvektorius, int examgrade)</td></tr>
+<tr class="memdesc:aba6c7b6ae5b4cb4b7c0182f6d296b4aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Galutinis balas pagal namų darbų vidurkį (be pažymių namų darbai lygūs 0).  <br /></td></tr>
+<tr class="separator:aba6c7b6ae5b4cb4b7c0182f6d296b4aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abedbee52a83274806964b966be30614c" id="r_abedbee52a83274806964b966be30614c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="skaiciavimai_8cpp.html#abedbee52a83274806964b966be30614c">mediancalc</a> (std::vector&lt; int &gt; ndvektorius, int examgrade)</td></tr>
+<tr class="memdesc:abedbee52a83274806964b966be30614c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Galutinis balas pagal namų darbų medianą (be pažymių namų darbai lygūs 0).  <br /></td></tr>
+<tr class="separator:abedbee52a83274806964b966be30614c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Funkcijos Dokumentacija</h2>
+<a id="af59905cf438516ed790d3b3b6c146413" name="af59905cf438516ed790d3b3b6c146413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59905cf438516ed790d3b3b6c146413">&#9670;&#160;</a></span>galutinis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double galutinis </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vidurkis_or_median</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>egzas</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Galutinis balas: 0.4 * namų darbai + 0.6 * egzaminas. </p>
+
+</div>
+</div>
+<a id="abedbee52a83274806964b966be30614c" name="abedbee52a83274806964b966be30614c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abedbee52a83274806964b966be30614c">&#9670;&#160;</a></span>mediancalc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double mediancalc </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; int &gt;&#160;</td>
+          <td class="paramname"><em>ndvektorius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>examgrade</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Galutinis balas pagal namų darbų medianą (be pažymių namų darbai lygūs 0). </p>
+
+</div>
+</div>
+<a id="aba6c7b6ae5b4cb4b7c0182f6d296b4aa" name="aba6c7b6ae5b4cb4b7c0182f6d296b4aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba6c7b6ae5b4cb4b7c0182f6d296b4aa">&#9670;&#160;</a></span>vidurkiscalc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vidurkiscalc </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; int &gt;&#160;</td>
+          <td class="paramname"><em>ndvektorius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>examgrade</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Galutinis balas pagal namų darbų vidurkį (be pažymių namų darbai lygūs 0). </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Sugeneruota&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

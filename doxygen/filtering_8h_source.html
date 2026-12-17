@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="lt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Studentų galutinių balų programa: filtering.h išeities tekstas</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Studentų galutinių balų programa<span id="projectnumber">&#160;v2.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Sugeneruota Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Paieška');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">filtering.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="filtering_8h.html">Eiti į šio failo dokumentaciją.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="studentas_8h.html">studentas.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>std::pair&lt;konteineris, konteineris&gt; <a class="code hl_function" href="filtering_8h.html#a5cd22e0d681d4cac97644d1abd8b1974">studentsplit</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; visistudentai);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a> <a class="code hl_function" href="filtering_8h.html#a4c5f53fb4bde43a1bdd5023029dfd9f3">studentsplit2</a>(<a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; visistudentai);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a> <a class="code hl_function" href="filtering_8h.html#a2f227d62e1a1f2722694a1872a6c6b78">studentsplit3</a>(<a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; visistudentai);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="filtering_8h.html#a1bdbad66999160da2e9badc280e5d4d1">   22</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="filtering_8h.html#a1bdbad66999160da2e9badc280e5d4d1">gradedfiles</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; nerdai, <span class="keyword">const</span> <a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; nelaimingi, std::string pavadinimas);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="filtering_8h.html#afbba5a68a9f778285ebe902ee544c683">   24</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="filtering_8h.html#afbba5a68a9f778285ebe902ee544c683">rusiavimoinfo</a>(<span class="keywordtype">int</span> rusiavimas, std::string paskutinisfailas, <a class="code hl_typedef" href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a>&amp; visistudentai, <span class="keywordtype">int</span> strategija);</div>
+<div class="ttc" id="afiltering_8h_html_a1bdbad66999160da2e9badc280e5d4d1"><div class="ttname"><a href="filtering_8h.html#a1bdbad66999160da2e9badc280e5d4d1">gradedfiles</a></div><div class="ttdeci">void gradedfiles(const konteineris &amp;nerdai, const konteineris &amp;nelaimingi, std::string pavadinimas)</div><div class="ttdoc">Įrašo abi grupes į failus nerdai_* ir nelaimingi_*.</div></div>
+<div class="ttc" id="afiltering_8h_html_a2f227d62e1a1f2722694a1872a6c6b78"><div class="ttname"><a href="filtering_8h.html#a2f227d62e1a1f2722694a1872a6c6b78">studentsplit3</a></div><div class="ttdeci">konteineris studentsplit3(konteineris &amp;visistudentai)</div><div class="ttdoc">3 strategija: std::stable_partition ir vienas erase.</div><div class="ttdef"><b>Definition</b> filtering.cpp:45</div></div>
+<div class="ttc" id="afiltering_8h_html_a4c5f53fb4bde43a1bdd5023029dfd9f3"><div class="ttname"><a href="filtering_8h.html#a4c5f53fb4bde43a1bdd5023029dfd9f3">studentsplit2</a></div><div class="ttdeci">konteineris studentsplit2(konteineris &amp;visistudentai)</div><div class="ttdoc">2 strategija: neišlaikę perkeliami į naują konteinerį ir ištrinami iš pradinio.</div><div class="ttdef"><b>Definition</b> filtering.cpp:27</div></div>
+<div class="ttc" id="afiltering_8h_html_a5cd22e0d681d4cac97644d1abd8b1974"><div class="ttname"><a href="filtering_8h.html#a5cd22e0d681d4cac97644d1abd8b1974">studentsplit</a></div><div class="ttdeci">std::pair&lt; konteineris, konteineris &gt; studentsplit(const konteineris &amp;visistudentai)</div><div class="ttdoc">1 strategija: kopijuoja studentus į du naujus konteinerius.</div><div class="ttdef"><b>Definition</b> filtering.cpp:9</div></div>
+<div class="ttc" id="afiltering_8h_html_afbba5a68a9f778285ebe902ee544c683"><div class="ttname"><a href="filtering_8h.html#afbba5a68a9f778285ebe902ee544c683">rusiavimoinfo</a></div><div class="ttdeci">void rusiavimoinfo(int rusiavimas, std::string paskutinisfailas, konteineris &amp;visistudentai, int strategija)</div><div class="ttdoc">Suskirsto, surikiuoja ir įrašo studentus, išvesdamas kiekvieno žingsnio laiką.</div></div>
+<div class="ttc" id="astudentas_8h_html"><div class="ttname"><a href="studentas_8h.html">studentas.h</a></div><div class="ttdoc">Klasė studentas ir jos operatoriai.</div></div>
+<div class="ttc" id="astudentas_8h_html_a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5"><div class="ttname"><a href="studentas_8h.html#a1f7d16fa0e4b8fb59e75b2ddc8c1c0f5">konteineris</a></div><div class="ttdeci">std::list&lt; studentas &gt; konteineris</div><div class="ttdef"><b>Definition</b> studentas.h:137</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Sugeneruota&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
