@@ -1,0 +1,14 @@
+PROJECT_NAME           = "Studentų galutinių balų programa"
+PROJECT_NUMBER         = v2.0
+OUTPUT_DIRECTORY       = .
+OUTPUT_LANGUAGE        = Lithuanian
+INPUT                  = .
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+STRIP_FROM_PATH        = .
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = doxygen
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
