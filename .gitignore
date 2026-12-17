@@ -23,3 +23,6 @@ rezultatai.txt
 studentai*.txt
 *.txt
 .DS_Store
+
+testai_list
+testai_vector
